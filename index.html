@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Fredoka', cursive;
+      height: 100vh;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    /* ===== COLLAGE ===== */
+    .collage {
+      position: fixed;
+      inset: 0;
+      filter: blur(10px);
+      transition: filter 1.2s ease;
+      background: repeating-linear-gradient(45deg,#fff,#fff 20px,#ffe6ee 20px,#ffe6ee 40px);
+    }
+
+    .photo {
+      position: absolute;
+      width: 260px;
+      background: white;
+      padding: 8px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      cursor: pointer;
+      animation: drift 18s ease-in-out infinite alternate;
+      transition: transform 0.3s ease; /* for hover wiggle */
+    }
+
+    .photo img { width: 100%; display: block; }
+
+    /* 16 static positions */
+    .p1{top:5%;left:6%;transform:rotate(-15deg)}
+    .p2{top:6%;left:30%;transform:rotate(10deg)}
+    .p3{top:5%;left:55%;transform:rotate(-8deg)}
+    .p4{top:7%;left:75%;transform:rotate(14deg)}
+    .p5{top:28%;left:4%;transform:rotate(12deg)}
+    .p6{top:30%;left:27%;transform:rotate(-16deg)}
+    .p7{top:32%;left:52%;transform:rotate(10deg)}
+    .p8{top:30%;left:75%;transform:rotate(-14deg)}
+    .p9{top:56%;left:6%;transform:rotate(-12deg)}
+    .p10{top:58%;left:28%;transform:rotate(15deg)}
+    .p11{top:60%;left:52%;transform:rotate(-10deg)}
+    .p12{top:58%;left:76%;transform:rotate(12deg)}
+    .p13{top:78%;left:15%;transform:rotate(-14deg)}
+    .p14{top:80%;left:35%;transform:rotate(10deg)}
+    .p15{top:78%;left:55%;transform:rotate(-12deg)}
+    .p16{top:80%;left:72%;transform:rotate(14deg)}
+
+    @keyframes drift {
+      from { transform: translate(0,0) rotate(var(--r)); }
+      to { transform: translate(20px,-20px) rotate(var(--r)); }
+    }
+
+    /* ===== HOVER WIGGLE ===== */
+    .photo:hover {
+      animation: none; /* pause drift while hovering */
+      transform: rotate(calc(var(--r, 0deg) + 5deg)) scale(1.05);
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: 90%;
+      max-width: 420px;
+      height: fit-content;
+      background: rgba(255,255,255,0.25); /* more transparent */
+      backdrop-filter: blur(16px);
+      padding: 32px;
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      z-index: 10;
+    }
+
+    h1 { color: #ff4d6d; font-size: 2rem; margin-bottom: 16px; }
+    p { font-size: 1.1rem; margin-bottom: 28px; }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    button {
+      font-family: 'Fredoka', cursive;
+      font-size: 1.3rem;
+      padding: 22px 44px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 180px;
+      transition: transform 0.5s ease;
+    }
+
+    #yes { background:#ff4d6d; color:white; }
+    #no { background:#ddd; position:relative; }
+
+    .final { display:none; margin-top:24px; color:#ff4d6d; font-size:1.2rem; }
+
+    /* ===== POPUP IMAGE POLAROID STYLE ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 12px 12px 36px; /* thicker bottom for caption */
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      max-width: 80%;
+      animation: popIn 0.5s ease forwards;
+    }
+
+    .polaroid img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .caption {
+      margin-top: 12px;
+      font-family: 'Fredoka', cursive;
+      font-size: 1rem;
+      color: #ff4d6d;
+      text-align: center;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 24px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 25;
+    }
+
+    .close:hover {
+      background: #ff4d6d;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+      60% { transform: scale(1.05) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* ===== HEARTS ===== */
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: rise 4s linear forwards;
+    }
+
+    @keyframes rise {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      50% { transform: translate(var(--driftX, 0px), -55vh) rotate(var(--rotateMid, 0deg)) scale(var(--scaleMid, 1)); opacity: 1; }
+      100% { transform: translate(var(--driftX, 0px), -110vh) rotate(var(--rotateEnd, 0deg)) scale(var(--scaleEnd, 1)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="collage" id="collage">
+  <div class="photo p1"><img src="img1.jpeg"></div>
+  <div class="photo p2"><img src="img2.jpeg"></div>
+  <div class="photo p3"><img src="img3.jpeg"></div>
+  <div class="photo p4"><img src="img4.jpeg"></div>
+  <div class="photo p5"><img src="img5.jpeg"></div>
+  <div class="photo p6"><img src="img6.jpeg"></div>
+  <div class="photo p7"><img src="img7.jpeg"></div>
+  <div class="photo p8"><img src="img8.jpeg"></div>
+  <div class="photo p9"><img src="img9.jpeg"></div>
+  <div class="photo p10"><img src="img10.jpeg"></div>
+  <div class="photo p11"><img src="img11.jpeg"></div>
+  <div class="photo p12"><img src="img12.jpeg"></div>
+  <div class="photo p13"><img src="img13.jpeg"></div>
+  <div class="photo p14"><img src="img14.jpeg"></div>
+  <div class="photo p15"><img src="img15.jpeg"></div>
+  <div class="photo p16"><img src="img16.jpeg"></div>
+</div>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <p>You make my world brighter every single day.</p>
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No</button>
+  </div>
+  <div class="final" id="finalMsg">Yay! 💘 I can’t wait to celebrate with you 😍</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <button class="close" id="close">×</button>
+  <div class="polaroid">
+    <img id="popupImg">
+    <div class="caption" id="caption"></div>
+  </div>
+</div>
+
+<script>
+  const yes = document.getElementById('yes');
+  const no = document.getElementById('no');
+  const collage = document.getElementById('collage');
+  const finalMsg = document.getElementById('finalMsg');
+  const overlay = document.getElementById('overlay');
+  const popupImg = document.getElementById('popupImg');
+  const caption = document.getElementById('caption');
+
+  const captions = {
+    "img1.jpeg": "Our lil clay figure making session. I loved spending time with you making those funny looking things. (Ignore my serious face lmao)",
+    "img2.jpeg": "The first of many more times you're gonna put lipstick on me",
+    "img3.jpeg": "I want to make many more memories like this with you. You make me the happiest person alive.",
+    "img4.jpeg": "I love kissing your head. You deserve all the love in the world.",
+    "img5.jpeg": "I love this picutre of us looking at eachother. (we should definetly go back to cravery)",
+    "img6.jpeg": "I love your smile in this picture. (you called me ugly when you held my face like that lol)",
+    "img7.jpeg": "Theres just something about this picture that makes us look so happy. I like this picture a lot",
+    "img8.jpeg": "I love it when you grab onto my arm like this. (i really should smile more huh?)",
+    "img9.jpeg": "I hope that all the dogs you come across let you pet them like this one.",
+    "img10.jpeg": "One of the cutest pictues of us. We should take more pictures like this.",
+    "img11.jpeg": "The painting we tradedddddd. You're super talented and you should give yourself more credit.",
+    "img12.jpeg": "This is by far the best picture i have of myself. You fr a goated photographer.(take more pics of me plis)",
+    "img13.jpeg": "FOOOOD",
+    "img14.jpeg": "MORE FOOOOOD",
+    "img15.jpeg": "MOOOOOREEE FOOOOOODDDDDD",
+    "img16.jpeg": "WE NEEEEED TO GO BACK AND HAVE THISSSSSSS AGAINNNN"
+  };
+
+  // No button runs away
+  no.addEventListener('mouseenter', () => {
+    const x = Math.random()*300 - 150;
+    const y = Math.random()*300 - 150;
+    no.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Yes button
+  yes.addEventListener('click', () => {
+    collage.style.filter = 'blur(0)';
+    finalMsg.style.display = 'block';
+    no.style.display = 'none';
+
+    for(let i=0;i<60;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '💖';
+
+      const startLeft = Math.random() * 100;
+      const startBottom = Math.random() * 20;
+      h.style.left = startLeft + 'vw';
+      h.style.bottom = -40 + startBottom + 'px';
+
+      const driftX = (Math.random() * 200 - 100) + 'px';
+      h.style.setProperty('--driftX', driftX);
+
+      const rotateMid = (Math.random() * 360 - 180) + 'deg';
+      const rotateEnd = (Math.random() * 360 - 180) + 'deg';
+      const scaleMid = (Math.random() * 0.5 + 0.75);
+      const scaleEnd = (Math.random() * 0.5 + 0.75);
+      h.style.setProperty('--rotateMid', rotateMid);
+      h.style.setProperty('--rotateEnd', rotateEnd);
+      h.style.setProperty('--scaleMid', scaleMid);
+      h.style.setProperty('--scaleEnd', scaleEnd);
+
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 4000);
+    }
+  });
+
+  // Image popup with Polaroid effect
+  document.querySelectorAll('.photo img').forEach(img => {
+    img.addEventListener('click', () => {
+      popupImg.src = img.src;
+      caption.textContent = captions[img.src.split('/').pop()] || "";
+      overlay.style.display = 'flex';
+
+      // Restart animation
+      const polaroid = overlay.querySelector('.polaroid');
+      polaroid.style.animation = 'none';
+      polaroid.offsetHeight; // trigger reflow
+      polaroid.style.animation = 'popIn 0.5s ease forwards';
+    });
+  });
+
+  document.getElementById('close').onclick = () => overlay.style.display = 'none';
+</script>
+
+</body>
+</html>
